@@ -7,6 +7,7 @@ import Preloader from "@/components/Preloader";
 import CommandPalette from "@/components/CommandPalette";
 import ScrollProgress from "@/components/ScrollProgress";
 import TerminalDrawer from "@/components/TerminalDrawer";
+import { Analytics } from "@vercel/analytics/react";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -58,6 +59,7 @@ export default function RootLayout({
             <div className="w-full">{children}</div>
           </main>
           <DockNav />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
