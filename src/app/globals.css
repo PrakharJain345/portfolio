@@ -91,3 +91,114 @@ html:not(.js) [data-preloader] {
   animation: preloaderWordOut 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity, filter;
 }
+
+/* Below-hero Space Backdrop elements */
+.space-nebula-1 {
+  background: radial-gradient(circle, rgba(100, 116, 139, 0.14) 0%, rgba(148, 163, 184, 0.05) 45%, transparent 72%);
+  animation: spaceDriftA 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.space-nebula-2 {
+  background: radial-gradient(circle, rgba(71, 85, 105, 0.12) 0%, rgba(113, 113, 122, 0.04) 48%, transparent 74%);
+  animation: spaceDriftB 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.space-nebula-3 {
+  background: radial-gradient(circle, rgba(100, 116, 139, 0.11) 0%, rgba(161, 161, 170, 0.04) 45%, transparent 72%);
+  animation: spaceDriftA 25s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+.dark .space-nebula-1 {
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.22) 0%, rgba(71, 85, 105, 0.08) 44%, transparent 72%);
+}
+
+.dark .space-nebula-2 {
+  background: radial-gradient(circle, rgba(125, 145, 185, 0.18) 0%, rgba(51, 65, 85, 0.07) 46%, transparent 74%);
+}
+
+.dark .space-nebula-3 {
+  background: radial-gradient(circle, rgba(212, 212, 216, 0.14) 0%, rgba(82, 82, 91, 0.06) 46%, transparent 72%);
+}
+
+.space-float-slow {
+  animation: spaceFloatA 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.space-float-alt {
+  animation: spaceFloatB 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.space-spin-slower {
+  animation: spaceSpin 54s linear infinite;
+}
+
+.space-spin-medium {
+  animation: spaceSpin 22s linear infinite;
+}
+
+.space-spin-reverse {
+  animation: spaceSpin 34s linear infinite reverse;
+}
+
+@keyframes spaceDriftA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-5%, 6%, 0) scale(1.1);
+  }
+}
+
+@keyframes spaceDriftB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, -5%, 0) scale(1.12);
+  }
+}
+
+@keyframes spaceFloatA {
+  from {
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+
+@keyframes spaceFloatB {
+  from {
+    transform: translate3d(-6px, 10px, 0);
+  }
+  to {
+    transform: translate3d(8px, -12px, 0);
+  }
+}
+
+@keyframes spaceSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-nebula-1,
+  .space-nebula-2,
+  .space-nebula-3,
+  .space-float-slow,
+  .space-float-alt,
+  .space-spin-slower,
+  .space-spin-medium,
+  .space-spin-reverse {
+    animation: none;
+  }
+}

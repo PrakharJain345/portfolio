@@ -4,6 +4,7 @@ import HeroShaderCanvas from "@/components/HeroShaderCanvas";
 import LetsTalkModal from "@/components/LetsTalkModal";
 import SpotlightCard from "@/components/SpotlightCard";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import SpaceBackdrop from "@/components/SpaceBackdrop";
 
 export default function Home() {
   return (
@@ -116,8 +117,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== ABOUT SECTION ===== */}
-      <section id="about" className="relative px-6 md:px-20 py-20 border-t border-border bg-background">
+      {/* ===== BELOW-HERO SPACE ATMOSPHERE ===== */}
+      <div className="relative overflow-hidden bg-background">
+        <SpaceBackdrop />
+
+        <div className="relative z-10">
+          {/* ===== ABOUT SECTION ===== */}
+          <section id="about" className="relative px-6 md:px-20 py-20 bg-transparent">
         <div className="max-w-5xl mx-auto space-y-12">
           <RevealOnScroll variant="fade-up">
             <div className="space-y-1">
@@ -183,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* ===== EXPERIENCE SECTION PREVIEW ===== */}
-      <section id="experience" className="relative px-6 md:px-20 py-20 border-t border-border bg-muted/10">
+      <section id="experience" className="relative px-6 md:px-20 py-20 bg-transparent">
         <div className="max-w-5xl mx-auto space-y-12">
           <RevealOnScroll variant="fade-up">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -220,7 +226,7 @@ export default function Home() {
                     Implemented S10 interface support in Open5GS MME, debugged C-based protocol handling for LTE mobility, and built a full-stack admin panel with React.js, Node.js/Express, and REST APIs.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
                   {["React.js", "Node.js", "Express.js", "Open5GS", "Linux", "C"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-muted/40 border border-border text-foreground/75">
                       {t}
@@ -283,7 +289,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
                   {["TypeScript", "Kubernetes", "WebSockets", "Node.js", "Grafana"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-muted/40 border border-border text-foreground/75">
                       {t}
@@ -297,7 +303,7 @@ export default function Home() {
       </section>
 
       {/* ===== FEATURED PROJECTS SECTION ===== */}
-      <section id="projects" className="relative px-6 md:px-20 py-20 border-t border-border bg-background">
+      <section id="projects" className="relative px-6 md:px-20 py-20 bg-transparent">
         <div className="max-w-5xl mx-auto space-y-12">
           <RevealOnScroll variant="fade-up">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -342,7 +348,7 @@ export default function Home() {
                     Engineered atomic Redis Lua holds with 5-minute TTL and PostgreSQL partial unique constraints. Event-driven microservices with BullMQ, 3D stadium seat selection, and cryptographically signed HMAC-SHA256 QR passes.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
                   {["Node.js", "TypeScript", "PostgreSQL", "Redis 7 (Lua)", "BullMQ", "Docker"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-foreground/75">
                       {t}
@@ -374,7 +380,7 @@ export default function Home() {
                     Integrates Llama 3.1 via Groq API for near real-time categorization. Built with Chrome Extension (Shadow DOM), Socket.io, and Tailwind CSS dashboard with Recharts.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
                   {["Llama 3.1", "Groq API", "React.js", "Chrome Ext", "Socket.io", "MERN"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-foreground/75">
                       {t}
@@ -406,7 +412,7 @@ export default function Home() {
                     Next.js, TypeScript, and Supabase (PostgreSQL) app with Row Level Security. Multi-criteria filtering and instant chart updates with optimistic mutation workflows.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
                   {["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Recharts"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-foreground/75">
                       {t}
@@ -438,7 +444,7 @@ export default function Home() {
                     Concurrent editing powered by Yjs (CRDTs) in Monaco Editor with terminal streaming, JWT isolated sessions, Jitsi video conferencing, and shared canvas whiteboard.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
                   {["React.js", "Node.js", "WebSockets", "Yjs CRDTs", "Monaco"].map((t) => (
                     <span key={t} className="px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-foreground/75">
                       {t}
@@ -452,7 +458,7 @@ export default function Home() {
       </section>
 
       {/* ===== SKILLS SECTION ===== */}
-      <section id="skills" className="relative px-6 md:px-20 py-20 border-t border-border bg-muted/10">
+      <section id="skills" className="relative px-6 md:px-20 py-20 bg-transparent">
         <div className="max-w-5xl mx-auto space-y-12">
           <RevealOnScroll variant="fade-up">
             <div className="space-y-1">
@@ -509,7 +515,7 @@ export default function Home() {
       </section>
 
       {/* ===== CONTACT SECTION ===== */}
-      <section id="contact" className="relative px-6 md:px-20 py-20 pb-32 border-t border-border bg-background">
+      <section id="contact" className="relative px-6 md:px-20 py-20 pb-32 bg-transparent">
         <div className="max-w-5xl mx-auto space-y-8">
           <RevealOnScroll variant="fade-up">
             <div className="space-y-1">
@@ -586,6 +592,8 @@ export default function Home() {
           </RevealOnScroll>
         </div>
       </section>
+        </div>
+      </div>
     </div>
   );
 }
