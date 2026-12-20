@@ -140,7 +140,7 @@ export default function TerminalDrawer() {
                 <strong className="text-emerald-400">Prakhar Jain</strong> - Full-Stack Developer &amp; Product Builder
               </p>
               <p className="text-neutral-400">
-                B.Tech in Computer Science &amp; Engineering &apos;27 at ABES Engineering College (CGPA 7.8).
+                B.Tech in Computer Science &amp; Engineering &apos;27 at ABES Engineering College, AKTU.
               </p>
               <p>
                 Specialized in distributed high-concurrency architectures (Redis Lua, BullMQ, PostgreSQL),

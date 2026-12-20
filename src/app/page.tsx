@@ -167,8 +167,8 @@ export default function Home() {
               </RevealOnScroll>
               <RevealOnScroll variant="fade-up" delay={350}>
                 <div className="p-4 rounded-2xl border border-border bg-muted/20 backdrop-blur-sm">
-                  <div className="text-2xl font-bold font-mono text-foreground">7.8</div>
-                  <div className="text-xs text-muted-foreground mt-1">CGPA / 10</div>
+                  <div className="text-2xl font-bold font-mono text-foreground">DSA</div>
+                  <div className="text-xs text-muted-foreground mt-1">Core CS &amp; Systems</div>
                 </div>
               </RevealOnScroll>
               <RevealOnScroll variant="fade-up" delay={450}>

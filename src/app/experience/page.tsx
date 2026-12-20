@@ -203,19 +203,11 @@ export default function ExperiencePage() {
               <p className="text-sm text-muted-foreground">
                 ABES Engineering College, AKTU · Ghaziabad, Uttar Pradesh
               </p>
-              <p className="font-mono text-xs text-muted-foreground">
-                Oct 2023 – Jul 2027
-              </p>
             </div>
 
-            <div className="sm:text-right">
-              <div className="text-3xl font-bold font-mono text-foreground">
-                7.8
-              </div>
-              <div className="text-xs font-mono text-muted-foreground">
-                CGPA / 10
-              </div>
-            </div>
+            <span className="font-mono text-xs px-3 py-1 rounded-full border border-border bg-background/80 text-muted-foreground self-start sm:self-auto shrink-0">
+              Oct 2023 – Jul 2027
+            </span>
           </SpotlightCard>
         </RevealOnScroll>
       </div>
