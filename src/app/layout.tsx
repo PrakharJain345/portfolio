@@ -48,6 +48,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${sora.variable} ${courierPrime.variable} ${caveat.variable} min-h-screen antialiased bg-background scrollbar-hide`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js");try{if(sessionStorage.getItem("prakhar_preloaded")==="true"){document.documentElement.dataset.preloaderSeen="true";}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col justify-between selection:bg-neutral-800 selection:text-white bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <ScrollProgress />

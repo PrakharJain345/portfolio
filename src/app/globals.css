@@ -49,3 +49,45 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Preloader anti-flash guards */
+html[data-preloader-seen="true"] [data-preloader],
+html:not(.js) [data-preloader] {
+  display: none !important;
+}
+
+@keyframes preloaderWordIn {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes preloaderWordOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  to {
+    transform: translateY(-24px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.preloader-word-enter {
+  animation: preloaderWordIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.preloader-word-exit {
+  animation: preloaderWordOut 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}

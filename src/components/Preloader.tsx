@@ -1,87 +1,269 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const GREETINGS = [
+  "Hello",
+  "Bonjour",
+  "नमस्ते",
+  "Olá",
+  "Hola",
+  "Ciao",
+  "こんにちは",
+  "Guten Tag",
+  "مرحبا",
+  "Привет",
+  "สวัสดี",
+  "Xin chào",
+];
+
+const PRELOADER_KEY = "prakhar_preloaded";
+const EXIT_DURATION_MS = 850;
+const INITIAL_HOLD_MS = 350;
+const MIDDLE_HOLD_MS = 200;
+const FINAL_HOLD_MS = 350;
+const WORD_EXIT_CLEANUP_MS = 240;
+
+const emptySubscribe = () => () => {};
+const getServerSnapshot = () => false;
+const getClientSnapshot = () => {
+  try {
+    return sessionStorage.getItem(PRELOADER_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
+// Solve cubic-bezier(x1, y1, x2, y2) for a given progress t in [0, 1]
+function createCubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const sampleX = (u: number) =>
+    3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u;
+  const sampleY = (u: number) =>
+    3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+
+  return (t: number) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    let lo = 0;
+    let hi = 1;
+    let mid = t;
+    for (let i = 0; i < 16; i++) {
+      mid = (lo + hi) * 0.5;
+      const x = sampleX(mid);
+      if (x < t) lo = mid;
+      else hi = mid;
+    }
+    return sampleY(mid);
+  };
+}
+
+const curtainEase = createCubicBezier(0.76, 0, 0.24, 1);
+
+function buildCurtainPath(width: number, height: number, bulge: number) {
+  const curveDepth = Math.min(220, height * 0.3) * bulge;
+  const ySide = height - curveDepth;
+  const yCtrl = height + curveDepth;
+  return `M0 0 L${width} 0 L${width} ${ySide} Q${width / 2} ${yCtrl} 0 ${ySide} L0 0`;
+}
 
 export default function Preloader() {
-  const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const [fading, setFading] = useState(false);
+  const alreadySeen = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    setMounted(true);
-    const hasSeen = sessionStorage.getItem("prakhar_preloaded");
-    if (hasSeen) {
-      setVisible(false);
-      return;
+  const [completed, setCompleted] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [prevWord, setPrevWord] = useState<string | null>(null);
+  const [exiting, setExiting] = useState(false);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const prevTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const shouldRender = !alreadySeen && !completed;
+
+  const markComplete = () => {
+    try {
+      sessionStorage.setItem(PRELOADER_KEY, "true");
+      document.documentElement.dataset.preloaderSeen = "true";
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
     }
+    setCompleted(true);
+  };
+
+  // Track viewport size for the curved SVG curtain
+  useEffect(() => {
+    if (!shouldRender) return;
+    const updateSize = () => {
+      setSize({ width: window.innerWidth, height: window.innerHeight });
+    };
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, [shouldRender]);
+
+  // Lock body scroll while preloader is active
+  useEffect(() => {
+    if (!shouldRender) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [shouldRender]);
+
+  // Respect prefers-reduced-motion
+  useEffect(() => {
+    if (!shouldRender) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      markComplete();
+    }
+  }, [shouldRender]);
+
+  // Cycle through greetings
+  useEffect(() => {
+    if (!shouldRender || exiting || size.width === 0) return;
+
+    const isFirst = index === 0;
+    const isLast = index >= GREETINGS.length - 1;
+    const delay = isFirst
+      ? INITIAL_HOLD_MS
+      : isLast
+        ? FINAL_HOLD_MS
+        : MIDDLE_HOLD_MS;
 
     const timer = setTimeout(() => {
-      setFading(true);
-      setTimeout(() => {
-        setVisible(false);
-        sessionStorage.setItem("prakhar_preloaded", "true");
-      }, 700);
-    }, 1400);
+      if (isLast) {
+        setExiting(true);
+      } else {
+        setPrevWord(GREETINGS[index]);
+        setIndex((current) => current + 1);
+        if (prevTimerRef.current) clearTimeout(prevTimerRef.current);
+        prevTimerRef.current = setTimeout(() => {
+          setPrevWord(null);
+        }, WORD_EXIT_CLEANUP_MS);
+      }
+    }, delay);
 
     return () => clearTimeout(timer);
+  }, [shouldRender, exiting, index, size.width]);
+
+  // Cleanup word exit timer on unmount
+  useEffect(() => {
+    return () => {
+      if (prevTimerRef.current) clearTimeout(prevTimerRef.current);
+    };
   }, []);
 
-  if (!mounted || !visible) return null;
+  // Curved curtain upward exit animation
+  useEffect(() => {
+    if (!exiting || !shouldRender) return;
+
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / EXIT_DURATION_MS);
+      const eased = curtainEase(t);
+
+      if (overlayRef.current) {
+        overlayRef.current.style.transform = `translate3d(0, ${-eased * 100}%, 0)`;
+      }
+
+      if (pathRef.current && size.width > 0 && size.height > 0) {
+        // Smooth flat -> curved belly -> flat morph during exit
+        const bulge = Math.sin(eased * Math.PI);
+        pathRef.current.setAttribute(
+          "d",
+          buildCurtainPath(size.width, size.height, bulge)
+        );
+      }
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        markComplete();
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [exiting, shouldRender, size.width, size.height]);
+
+  if (!shouldRender) return null;
+
+  const { width, height } = size;
+  const initialPath =
+    width > 0 && height > 0 ? buildCurtainPath(width, height, 0) : "";
 
   return (
-    <div
-      className={`fixed inset-0 pointer-events-none z-[999] flex items-center justify-center overflow-hidden transition-opacity duration-700 ease-out ${
-        fading ? "opacity-0" : "opacity-100"
-      }`}
-    >
-      <div className="absolute inset-0 bg-background/95 backdrop-blur-md" />
-      <svg
-        viewBox="0 0 1000 1000"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-[120vw] h-[120vh] min-w-[120vw] min-h-[120vh] pointer-events-none relative z-10"
-        preserveAspectRatio="xMidYMid slice"
+    <div data-preloader="true">
+      <div
+        ref={overlayRef}
+        role="status"
+        aria-live="polite"
+        aria-label="Loading"
+        className={`fixed inset-0 z-[9999] flex items-center justify-center select-none ${
+          width === 0 ? "bg-neutral-200" : "bg-transparent"
+        }`}
+        style={{
+          transform: "translate3d(0, 0, 0)",
+          willChange: exiting ? "transform" : undefined,
+        }}
       >
-        <path
-          d="M 500 500
-          C 500 470, 530 470, 530 500
-          C 530 545, 455 545, 455 500
-          C 455 425, 575 425, 575 500
-          C 575 605, 395 605, 395 500
-          C 395 365, 635 365, 635 500
-          C 635 665, 335 665, 335 500
-          C 335 305, 695 305, 695 500
-          C 695 725, 275 725, 275 500
-          C 275 245, 755 245, 755 500
-          C 755 785, 215 785, 215 500
-          C 215 185, 815 185, 815 500
-          C 815 845, 155 845, 155 500
-          C 155 125, 875 125, 875 500
-          C 875 905, 95 905, 95 500
-          C 95 65, 935 65, 935 500
-          C 935 965, 35 965, 35 500
-          C 35 5, 995 5, 995 500
-          C 995 1025, -25 1025, -25 500"
-          stroke="var(--stroke-color)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-          className="spiral-path"
-          style={{
-            strokeDasharray: 3500,
-            strokeDashoffset: 3500,
-            animation: "spiralDraw 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards",
-          }}
-        />
-      </svg>
-      <style jsx>{`
-        @keyframes spiralDraw {
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
-      `}</style>
+        <div className="relative z-10 grid w-full grid-cols-[1fr_auto_1fr] items-center">
+          <div className="flex justify-end pr-4">
+            <span
+              aria-hidden="true"
+              className="inline-block h-3 w-3 shrink-0 rounded-full bg-orange-500"
+            />
+          </div>
+
+          <div className="relative flex h-16 min-w-[180px] items-center justify-start overflow-hidden sm:min-w-[240px]">
+            {prevWord !== null && (
+              <p
+                key={`exit-${index}-${prevWord}`}
+                aria-hidden="true"
+                className="preloader-word-exit pointer-events-none absolute left-0 text-4xl font-medium tracking-tight whitespace-nowrap text-orange-500 sm:text-5xl"
+              >
+                {prevWord}
+              </p>
+            )}
+
+            <p
+              key={`enter-${index}`}
+              className={`text-4xl font-medium tracking-tight whitespace-nowrap text-orange-500 sm:text-5xl ${
+                index === 0 ? "" : "preloader-word-enter"
+              }`}
+              style={
+                index === 0
+                  ? { opacity: 1, filter: "blur(0px)", transform: "none" }
+                  : undefined
+              }
+            >
+              {GREETINGS[index]}
+            </p>
+          </div>
+
+          <div aria-hidden="true" />
+        </div>
+
+        {width > 0 && height > 0 && (
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-[calc(100%+300px)] w-full fill-neutral-200"
+            viewBox={`0 0 ${width} ${height + 300}`}
+            preserveAspectRatio="none"
+          >
+            <path ref={pathRef} d={initialPath} />
+          </svg>
+        )}
+      </div>
     </div>
   );
 }
