@@ -45,7 +45,7 @@ export default function DockNav() {
                   aria-label={item.label}
                 >
                   <Icon
-                    className={`size-5 transition-transform duration-200 ease-out group-hover:scale-115 ${
+                    className={`size-5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.15] ${
                       isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                     }`}
                   />
@@ -71,7 +71,7 @@ export default function DockNav() {
             className="flex size-10 hover:size-12 items-center justify-center rounded-full text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-all duration-200 ease-out active:scale-95"
             aria-label="Open Command Menu"
           >
-            <Command className="size-4.5 transition-transform duration-200 ease-out group-hover:scale-115 text-muted-foreground group-hover:text-foreground" />
+            <Command className="size-[18px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.15] text-muted-foreground group-hover:text-foreground" />
           </button>
         </div>
 
@@ -89,7 +89,7 @@ export default function DockNav() {
             className="flex size-10 hover:size-12 items-center justify-center rounded-full text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-all duration-200 ease-out active:scale-95"
             aria-label="Open Terminal Drawer"
           >
-            <Terminal className="size-4.5 transition-transform duration-200 ease-out group-hover:scale-115 text-muted-foreground group-hover:text-foreground" />
+            <Terminal className="size-[18px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.15] text-muted-foreground group-hover:text-foreground" />
           </button>
         </div>
 

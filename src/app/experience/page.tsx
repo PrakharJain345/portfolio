@@ -118,7 +118,7 @@ export default function ExperiencePage() {
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-background hover:bg-foreground hover:text-background font-mono text-xs font-medium text-foreground transition-all duration-200 shadow-sm self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-background hover:bg-foreground hover:text-background hover:scale-105 active:scale-95 font-mono text-xs font-medium text-foreground transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm self-start sm:self-auto shrink-0"
           >
             <FileText className="size-4" />
             Download Resume

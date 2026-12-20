@@ -22,7 +22,7 @@ export default function LetsTalkModal() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="px-5 py-2.5 bg-foreground text-background tracking-wider cursor-pointer transition-all duration-200 active:translate-y-0.5 rounded-full font-mono text-sm sm:text-base font-semibold shadow-md hover:opacity-90 flex items-center gap-2"
+        className="px-5 py-2.5 bg-foreground text-background tracking-wider cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 rounded-full font-mono text-sm sm:text-base font-semibold shadow-md hover:shadow-lg hover:opacity-95 flex items-center gap-2"
       >
         Let&apos;s Talk
       </button>
@@ -40,7 +40,7 @@ export default function LetsTalkModal() {
             href="https://linkedin.com/in/prakhar-jain18"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0A66C2] hover:scale-120 transition-transform duration-200"
+            className="text-[#0A66C2] hover:scale-[1.2] active:scale-95 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
             title="LinkedIn"
           >
             <Linkedin className="size-5" />
@@ -49,14 +49,14 @@ export default function LetsTalkModal() {
             href="https://wa.me/919910478932"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#25D366] hover:scale-120 transition-transform duration-200"
+            className="text-[#25D366] hover:scale-[1.2] active:scale-95 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
             title="WhatsApp"
           >
             <Phone className="size-5" />
           </a>
           <a
             href="mailto:jainprakhar223@gmail.com"
-            className="text-[#EA4335] hover:scale-120 transition-transform duration-200"
+            className="text-[#EA4335] hover:scale-[1.2] active:scale-95 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
             title="Email"
           >
             <Mail className="size-5" />
@@ -65,7 +65,7 @@ export default function LetsTalkModal() {
             href="https://github.com/PrakharJain345"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground hover:scale-120 transition-transform duration-200"
+            className="text-foreground hover:scale-[1.2] active:scale-95 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
             title="GitHub"
           >
             <Github className="size-5" />

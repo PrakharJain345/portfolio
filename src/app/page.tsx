@@ -91,7 +91,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-background/80 backdrop-blur-md font-mono text-xs font-medium text-foreground hover:bg-foreground hover:text-background transition-all duration-200 shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border bg-background/80 backdrop-blur-md font-mono text-xs font-medium text-foreground hover:bg-foreground hover:text-background hover:scale-105 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm"
               >
                 <FileText className="size-3.5" />
                 Resume
@@ -100,10 +100,10 @@ export default function Home() {
               {/* Projects Quick Link */}
               <Link
                 href="/projects"
-                className="font-mono text-xs sm:text-sm text-foreground/80 hover:text-foreground transition-colors flex items-center gap-1 group ml-1"
+                className="font-mono text-xs sm:text-sm text-foreground/80 hover:text-foreground transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-95 flex items-center gap-1 group ml-1"
               >
                 Explore Projects
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
               </Link>
             </div>
           </div>
@@ -197,10 +197,10 @@ export default function Home() {
               </div>
               <Link
                 href="/experience"
-                className="inline-flex items-center gap-1 font-mono text-xs text-foreground/80 hover:text-foreground group"
+                className="inline-flex items-center gap-1 font-mono text-xs text-foreground/80 hover:text-foreground hover:scale-[1.03] active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group"
               >
                 Full Journey Details
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
               </Link>
             </div>
           </RevealOnScroll>
@@ -311,10 +311,10 @@ export default function Home() {
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1 font-mono text-xs text-foreground/80 hover:text-foreground group"
+                className="inline-flex items-center gap-1 font-mono text-xs text-foreground/80 hover:text-foreground hover:scale-[1.03] active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group"
               >
                 All Projects &amp; Demos
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
               </Link>
             </div>
           </RevealOnScroll>
@@ -330,7 +330,7 @@ export default function Home() {
                       href="https://github.com/PrakharJain345/Seat-Snap"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                      className="text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-full hover:scale-110 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] p-1.5"
                       title="View SeatSnap Repository"
                     >
                       <Github className="size-4" />
@@ -362,7 +362,7 @@ export default function Home() {
                       href="https://github.com/PrakharJain345/Tabmind"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                      className="text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-full hover:scale-110 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] p-1.5"
                       title="View TabMind Repository"
                     >
                       <Github className="size-4" />
@@ -394,7 +394,7 @@ export default function Home() {
                       href="https://github.com/PrakharJain345/Personal-Finance-Tracker"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                      className="text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-full hover:scale-110 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] p-1.5"
                       title="View Personal Finance Tracker Repository"
                     >
                       <Github className="size-4" />
@@ -426,7 +426,7 @@ export default function Home() {
                       href="https://github.com/PrakharJain345/CodeCollab"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                      className="text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-full hover:scale-110 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] p-1.5"
                       title="View CodeCollab Repository"
                     >
                       <Github className="size-4" />
@@ -532,7 +532,7 @@ export default function Home() {
                 <div className="pt-2 flex items-center gap-3 flex-wrap">
                   <a
                     href="mailto:jainprakhar223@gmail.com"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background font-mono text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background font-mono text-xs sm:text-sm font-semibold hover:scale-105 active:scale-95 hover:shadow-lg hover:opacity-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   >
                     <Mail className="size-4" />
                     jainprakhar223@gmail.com
@@ -542,7 +542,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border bg-background hover:bg-muted font-mono text-xs sm:text-sm font-medium text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border bg-background hover:bg-foreground hover:text-background hover:scale-105 active:scale-95 font-mono text-xs sm:text-sm font-medium text-foreground transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   >
                     <FileText className="size-4" />
                     Download Resume
@@ -557,28 +557,28 @@ export default function Home() {
                     href="https://linkedin.com/in/prakhar-jain18"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground group font-mono"
+                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground hover:translate-x-0.5 active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group font-mono"
                   >
                     <span>LinkedIn</span>
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
                   </a>
                   <a
                     href="https://github.com/PrakharJain345"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground group font-mono"
+                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground hover:translate-x-0.5 active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group font-mono"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
                   </a>
                   <a
                     href="https://wa.me/919910478932"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground group font-mono"
+                    className="flex items-center justify-between text-xs sm:text-sm text-foreground/80 hover:text-foreground hover:translate-x-0.5 active:scale-[0.98] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group font-mono"
                   >
                     <span>WhatsApp</span>
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:scale-110" />
                   </a>
                 </div>
               </div>

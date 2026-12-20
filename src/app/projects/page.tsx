@@ -257,7 +257,7 @@ export default function ProjectsPage() {
                 <button
                   key={tab.id}
                   onClick={() => setSelectedFilter(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 active:scale-95 ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 ${
                     isActive
                       ? "bg-foreground text-background font-semibold shadow-sm"
                       : "border border-border bg-muted/20 hover:bg-muted/50 text-foreground/80 hover:text-foreground"
@@ -337,11 +337,11 @@ export default function ProjectsPage() {
                       href={proj.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-background/80 hover:bg-background font-mono text-xs text-foreground transition-colors shadow-sm"
+                      className="group/btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-background/80 hover:bg-foreground hover:text-background hover:scale-105 active:scale-95 font-mono text-xs text-foreground transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-sm hover:shadow-md"
                     >
                       <Github className="size-4" />
                       Source Code
-                      <ArrowUpRight className="size-3 text-muted-foreground" />
+                      <ArrowUpRight className="size-3 text-muted-foreground transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/btn:text-background group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </a>
                   </div>
                 </div>
@@ -384,7 +384,7 @@ export default function ProjectsPage() {
                   setSelectedFilter("all");
                   setSearchQuery("");
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background font-mono text-xs text-foreground hover:bg-muted transition-colors mt-2"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background font-mono text-xs text-foreground hover:bg-muted hover:scale-105 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] mt-2"
               >
                 Reset filters
               </button>
@@ -426,9 +426,9 @@ export default function ProjectsPage() {
                         href={oss.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-foreground transition-colors p-1"
+                        className="group/oss text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-full hover:scale-110 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] p-1.5"
                       >
-                        <ArrowUpRight className="size-4" />
+                        <ArrowUpRight className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/oss:translate-x-0.5 group-hover/oss:-translate-y-0.5" />
                       </a>
                     </div>
                     <p className="text-xs text-foreground/80 leading-relaxed">
@@ -444,7 +444,7 @@ export default function ProjectsPage() {
                         title={pr.title}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+                        className="inline-block px-2 py-0.5 rounded-full text-xs font-mono bg-background border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 hover:scale-105 active:scale-95 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       >
                         {pr.label}
                       </a>
